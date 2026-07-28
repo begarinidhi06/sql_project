@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Borrower</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        form { background: white; padding: 20px; border-radius: 6px; max-width: 400px; }
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+        button { margin-top: 20px; padding: 10px 18px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        a { display: inline-block; margin-top: 15px; color: #2980b9; }
+    </style>
+</head>
+<body>
+    <h1>Add Borrower</h1>
+    <form method="POST">
+        <label>Name</label>
+        <input type="text" name="name" required>
+
+        <label>Member ID</label>
+        <input type="text" name="member_id" required>
+
+        <label>Department</label>
+        <input type="text" name="department" required>
+
+        <button type="submit">Add Borrower</button>
+    </form>
+    <a href="{{ url_for('index') }}">&larr; Back to home</a>
+</body>
+</html>

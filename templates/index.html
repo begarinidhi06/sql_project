@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        h1 { color: #2c3e50; }
+        h2 { color: #34495e; margin-top: 40px; }
+        table { border-collapse: collapse; width: 100%; background: white; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+        th { background: #2c3e50; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        .nav { margin-bottom: 20px; }
+        .nav a {
+            margin-right: 15px; padding: 8px 14px; background: #2980b9;
+            color: white; text-decoration: none; border-radius: 4px;
+        }
+        .nav a:hover { background: #1f6391; }
+        .return-link { color: #27ae60; text-decoration: none; font-weight: bold; }
+        form.search-form { margin-bottom: 20px; }
+        input[type="text"] { padding: 6px; width: 220px; }
+        button { padding: 6px 12px; }
+    </style>
+</head>
+<body>
+    <h1>Library Management System</h1>
+
+    <div class="nav">
+        <a href="{{ url_for('add_book') }}">+ Add Book</a>
+        <a href="{{ url_for('add_borrower') }}">+ Add Borrower</a>
+        <a href="{{ url_for('issue_book') }}">+ Issue Book</a>
+    </div>
+
+    <form class="search-form" action="{{ url_for('search') }}" method="get">
+        <input type="text" name="q" placeholder="Search by book title or author">
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>All Books</h2>
+    <table>
+        <tr><th>Title</th><th>Author</th><th>ISBN</th><th>Total Copies</th><th>Available</th></tr>
+        {% for b in books %}
+        <tr>
+            <td>{{ b['title'] }}</td>
+            <td>{{ b['author'] }}</td>
+            <td>{{ b['isbn'] }}</td>
+            <td>{{ b['total_copies'] }}</td>
+            <td>{{ b['available_copies'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Currently Issued Books (JOIN query)</h2>
+    <table>
+        <tr><th>Book</th><th>Author</th><th>Borrower</th><th>Member ID</th><th>Issue Date</th><th>Action</th></tr>
+        {% for row in issued %}
+        <tr>
+            <td>{{ row['title'] }}</td>
+            <td>{{ row['author'] }}</td>
+            <td>{{ row['borrower_name'] }}</td>
+            <td>{{ row['member_id'] }}</td>
+            <td>{{ row['issue_date'] }}</td>
+            <td><a class="return-link" href="{{ url_for('return_book', issue_id=row['id']) }}">Mark Returned</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Books Issued per Borrower (GROUP BY + COUNT)</h2>
+    <table>
+        <tr><th>Borrower</th><th>Books Currently Issued</th></tr>
+        {% for row in borrower_counts %}
+        <tr>
+            <td>{{ row['name'] }}</td>
+            <td>{{ row['books_issued'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

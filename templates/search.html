@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        table { border-collapse: collapse; width: 100%; background: white; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+        th { background: #2c3e50; color: white; }
+        a { display: inline-block; margin-top: 15px; color: #2980b9; }
+    </style>
+</head>
+<body>
+    <h1>Search Results for "{{ query }}"</h1>
+    <table>
+        <tr><th>Title</th><th>Author</th><th>ISBN</th><th>Available</th></tr>
+        {% for row in results %}
+        <tr>
+            <td>{{ row['title'] }}</td>
+            <td>{{ row['author'] }}</td>
+            <td>{{ row['isbn'] }}</td>
+            <td>{{ row['available_copies'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('index') }}">&larr; Back to home</a>
+</body>
+</html>
